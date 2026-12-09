@@ -67,9 +67,9 @@ namespace Quan_Ly_Dong_Tien.Form_Button {
                 return;
             }
             List<string> gia_tri = new List<string> {
-                "500", "200", "100", "50", "20", "10", "5", "2", "1" 
+                "500", "200", "100", "50", "20", "10", "5", "2", "1"
             };
-            foreach(var i in gia_tri) {
+            foreach (var i in gia_tri) {
                 TextBox text_box = (TextBox)this.Controls.Find("Text_Box_So_Luong_" + i, true)[0];
                 int so_luong_i = int.Parse(text_box.Text);
                 if (so_luong_i == 0)
@@ -89,26 +89,17 @@ namespace Quan_Ly_Dong_Tien.Form_Button {
 
 
         private void Support_Btt_Cong_Tru(bool answer, Button btt) {
-            String detail_btt = (btt.Name).Split("_")[2];
-            TextBox text_box_so_luong = (TextBox)this.Controls.Find("Text_Box_So_Luong_" + detail_btt, true)[0];
-            if(!answer) {
-                if (int.Parse(text_box_so_luong.Text) <= 0)
-                    return;
-            }
-            double gia_tri = double.Parse(detail_btt) * 1000;
-            TextBox text_box_thanh_tien = (TextBox)this.Controls.Find("Text_Box_Thanh_Tien_" + detail_btt, true)[0];
-            int so_to = int.Parse(Text_Box_So_To.Text.Split(" ")[0]);
-            double tong_tien = double.Parse(Text_Box_Tong_Tien.Text.Split(" ")[0]);
-            //==================
-            int so_to_sau_khi_click = answer ? (so_to + 1) : (so_to - 1);
-            int so_luong_sau_khi_click = answer ? (int.Parse(text_box_so_luong.Text) + 1) : (int.Parse(text_box_so_luong.Text) - 1);
-            double tong_tien_sau_khi_click = answer ? (tong_tien + gia_tri) : (tong_tien - gia_tri);
-            double thanh_tien_sau_khi_click = answer ? (double.Parse(text_box_thanh_tien.Text.Split(" ")[0]) + gia_tri) : (double.Parse(text_box_thanh_tien.Text.Split(" ")[0]) - gia_tri);
-            //==================
-            Text_Box_So_To.Text = so_to_sau_khi_click.ToString() + " TỜ";
-            text_box_so_luong.Text = so_luong_sau_khi_click.ToString();
-            Text_Box_Tong_Tien.Text = tong_tien_sau_khi_click.ToString("#,##0") + " VND";
-            text_box_thanh_tien.Text = thanh_tien_sau_khi_click.ToString("#,##0") + " VND";
+            String detail_btt = btt.Name.Split("_")[2];
+            TextBox oSoLuong = (TextBox)this.Controls.Find("Text_Box_So_Luong_" + detail_btt, true)[0];
+
+            int sl = 0;
+            int.TryParse(oSoLuong.Text, out sl);
+
+            if (!answer && sl <= 0) 
+                return;                
+
+            oSoLuong.Text = (answer ? sl + 1 : sl - 1).ToString();
+           
         }
 
 
@@ -122,6 +113,41 @@ namespace Quan_Ly_Dong_Tien.Form_Button {
         private void Btt_So_Luong_Cong(object sender, EventArgs e) {
             Button btt = (Button)sender;
             Support_Btt_Cong_Tru(true, btt);
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e) {
+
+        }
+
+        private void Change_Text_So_Luong(object sender, EventArgs e) {
+            TextBox tb = (TextBox)sender;
+            if (!int.TryParse(tb.Text, out int sl)) {
+                if (tb.Text.Length > 0)
+                    tb.Text = tb.Text.Remove(tb.Text.Length - 1);
+                tb.SelectionStart = tb.Text.Length;
+                return;
+            }
+
+            int[] menhGias = { 1, 2, 5, 10, 20, 50, 100, 200, 500 };
+            double tongTien = 0;
+            int tongSoTo = 0;
+
+            foreach (int m in menhGias) {
+                TextBox oSoLuong = (TextBox)this.Controls.Find("Text_Box_So_Luong_" + m, true)[0];
+                TextBox oThanhTien = (TextBox)this.Controls.Find("Text_Box_Thanh_Tien_" + m, true)[0];
+
+                int soLuong = 0;
+                int.TryParse(oSoLuong.Text, out soLuong);        
+
+                double thanhTien = (double)m * 1000 * soLuong;
+                oThanhTien.Text = thanhTien.ToString("#,##0") + " VND";
+
+                tongTien += thanhTien;
+                tongSoTo += soLuong;
+            }
+
+            Text_Box_So_To.Text = tongSoTo + " TỜ";
+            Text_Box_Tong_Tien.Text = tongTien.ToString("#,##0") + " VND";
         }
     }
 }

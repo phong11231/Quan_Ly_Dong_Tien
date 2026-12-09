@@ -184,6 +184,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1018, 651);
             panel1.TabIndex = 11;
+            panel1.Paint += panel1_Paint;
             // 
             // Text_Box_Thanh_Tien_1
             // 
@@ -370,6 +371,7 @@
             Text_Box_So_Luong_10.TabIndex = 21;
             Text_Box_So_Luong_10.Tag = "10";
             Text_Box_So_Luong_10.TextAlign = HorizontalAlignment.Center;
+            Text_Box_So_Luong_10.TextChanged += Change_Text_So_Luong;
             // 
             // panel10
             // 
@@ -430,6 +432,7 @@
             Text_Box_So_Luong_20.TabIndex = 21;
             Text_Box_So_Luong_20.Tag = "20";
             Text_Box_So_Luong_20.TextAlign = HorizontalAlignment.Center;
+            Text_Box_So_Luong_20.TextChanged += Change_Text_So_Luong;
             // 
             // panel7
             // 
@@ -490,6 +493,7 @@
             Text_Box_So_Luong_1.TabIndex = 21;
             Text_Box_So_Luong_1.Tag = "1";
             Text_Box_So_Luong_1.TextAlign = HorizontalAlignment.Center;
+            Text_Box_So_Luong_1.TextChanged += Change_Text_So_Luong;
             // 
             // panel8
             // 
@@ -550,6 +554,7 @@
             Text_Box_So_Luong_2.TabIndex = 21;
             Text_Box_So_Luong_2.Tag = "2";
             Text_Box_So_Luong_2.TextAlign = HorizontalAlignment.Center;
+            Text_Box_So_Luong_2.TextChanged += Change_Text_So_Luong;
             // 
             // panel9
             // 
@@ -610,6 +615,7 @@
             Text_Box_So_Luong_5.TabIndex = 21;
             Text_Box_So_Luong_5.Tag = "5";
             Text_Box_So_Luong_5.TextAlign = HorizontalAlignment.Center;
+            Text_Box_So_Luong_5.TextChanged += Change_Text_So_Luong;
             // 
             // panel6
             // 
@@ -670,6 +676,7 @@
             Text_Box_So_Luong_50.TabIndex = 21;
             Text_Box_So_Luong_50.Tag = "50";
             Text_Box_So_Luong_50.TextAlign = HorizontalAlignment.Center;
+            Text_Box_So_Luong_50.TextChanged += Change_Text_So_Luong;
             // 
             // panel5
             // 
@@ -730,6 +737,7 @@
             Text_Box_So_Luong_100.TabIndex = 21;
             Text_Box_So_Luong_100.Tag = "100";
             Text_Box_So_Luong_100.TextAlign = HorizontalAlignment.Center;
+            Text_Box_So_Luong_100.TextChanged += Change_Text_So_Luong;
             // 
             // panel4
             // 
@@ -790,6 +798,7 @@
             Text_Box_So_Luong_200.TabIndex = 21;
             Text_Box_So_Luong_200.Tag = "200";
             Text_Box_So_Luong_200.TextAlign = HorizontalAlignment.Center;
+            Text_Box_So_Luong_200.TextChanged += Change_Text_So_Luong;
             // 
             // panel2
             // 
@@ -892,6 +901,7 @@
             Text_Box_So_Luong_500.TabIndex = 21;
             Text_Box_So_Luong_500.Tag = "500";
             Text_Box_So_Luong_500.TextAlign = HorizontalAlignment.Center;
+            Text_Box_So_Luong_500.TextChanged += Change_Text_So_Luong;
             // 
             // label12
             // 
