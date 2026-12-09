@@ -79,7 +79,7 @@
             // logo HUTECH (nằm trong tấm nền trắng)
             //
             logo.Dock = DockStyle.Fill;
-            logo.ImageLocation = @"C:\Users\yosua\Documents\Quan_Ly_Dong_Tien\Quan_Ly_Dong_Tien\Image\hutech-logo.png";
+            logo.ImageLocation = System.IO.Path.Combine(Application.StartupPath, "Image", "hutech-logo.png");
             logo.Name = "logo";
             logo.SizeMode = PictureBoxSizeMode.Zoom;
             logo.TabStop = false;
@@ -279,7 +279,7 @@
             Btt_Nap_Tien.FlatStyle = FlatStyle.Flat;
             Btt_Nap_Tien.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Btt_Nap_Tien.ForeColor = Color.White;
-            Btt_Nap_Tien.Image = Image.FromFile(@"C:\Users\yosua\Documents\Quan_Ly_Dong_Tien\Quan_Ly_Dong_Tien\Image\nap_icon.png");
+            Btt_Nap_Tien.Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "Image", "nap_icon.png"));
             Btt_Nap_Tien.ImageAlign = ContentAlignment.MiddleCenter;
             Btt_Nap_Tien.TextImageRelation = TextImageRelation.ImageBeforeText;
             Btt_Nap_Tien.Name = "Btt_Nap_Tien";
@@ -301,7 +301,7 @@
             Btt_Rut_Tien.FlatStyle = FlatStyle.Flat;
             Btt_Rut_Tien.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Btt_Rut_Tien.ForeColor = Color.White;
-            Btt_Rut_Tien.Image = Image.FromFile(@"C:\Users\yosua\Documents\Quan_Ly_Dong_Tien\Quan_Ly_Dong_Tien\Image\rut_icon.png");
+            Btt_Rut_Tien.Image = Image.FromFile(System.IO.Path.Combine(Application.StartupPath, "Image", "rut_icon.png"));
             Btt_Rut_Tien.ImageAlign = ContentAlignment.MiddleCenter;
             Btt_Rut_Tien.TextImageRelation = TextImageRelation.ImageBeforeText;
             Btt_Rut_Tien.Name = "Btt_Rut_Tien";
