@@ -1,3 +1,5 @@
+using Quan_Ly_Dong_Tien.Form_Button;
+
 namespace Quan_Ly_Dong_Tien {
     internal static class Program {
         /// <summary>
@@ -8,7 +10,8 @@ namespace Quan_Ly_Dong_Tien {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            
+            Application.Run(new Quan_Ly_Dong_Tien());
         }
     }
 }
